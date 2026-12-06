@@ -31,17 +31,17 @@ API = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?outpu
 DEFAULT_VOICE = "JBFqnCBsd6RMkjVDRZzb"  # ElevenLabs premade "George": warm, calm narrator
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MAX_CHUNK_WORDS = 8
-WEAK = {"a", "an", "the", "of", "to", "in", "on", "at", "and", "or", "so", "but", "from", "with", "its", "it's"}
+WEAK = {"a", "an", "the", "of", "to", "in", "on", "at", "and", "or", "so", "but", "from", "with", "into", "through", "for", "by", "its", "it's"}
 
 
-def tts(text, voice, model):
+def tts(text, voice, model, settings=None):
     key = os.environ.get("ELEVENLABS_API_KEY")
     if not key:
         sys.exit("ELEVENLABS_API_KEY is not set")
     body = json.dumps({
         "text": text,
         "model_id": model,
-        "voice_settings": {"stability": 0.55, "similarity_boost": 0.75, "style": 0.15, "use_speaker_boost": True},
+        "voice_settings": settings or {"stability": 0.55, "similarity_boost": 0.75, "style": 0.15, "use_speaker_boost": True},
     }).encode()
     req = urllib.request.Request(API.format(voice=voice), data=body, method="POST", headers={
         "xi-api-key": key, "Content-Type": "application/json", "Accept": "application/json"})
@@ -93,13 +93,26 @@ def words_of(text, times, base=0):
             for m in re.finditer(r"\S+", text)]
 
 
-def chunks(words):
-    """Readable caption chunks: split at punctuation, at most MAX_CHUNK_WORDS words, no orphans."""
+def chunks(words, max_chars=None):
+    """Readable caption chunks: split at punctuation, at most MAX_CHUNK_WORDS words, no orphans.
+
+    With max_chars, lines are filled greedily up to that many characters instead
+    (one-line captions for narrow formats); trailing weak words move to the next line.
+    """
     out, cur = [], []
     for i, w in enumerate(words):
-        cur.append(w)
         rest = len(words) - i - 1
-        if (w["text"][-1] in ",.;:!?" and len(cur) >= 3 and rest >= 3) or len(cur) >= MAX_CHUNK_WORDS and rest >= 2 and w["text"].lower() not in WEAK:
+        if max_chars and cur and len(" ".join(x["text"] for x in cur + [w])) > max_chars:
+            carry = []
+            while len(cur) > 1 and cur[-1]["text"].lower() in WEAK:
+                carry.insert(0, cur.pop())
+            out.append(cur)
+            cur = carry
+        cur.append(w)
+        if w["text"][-1] in ",.;:!?" and len(cur) >= 3 and rest >= 3:
+            out.append(cur)
+            cur = []
+        elif not max_chars and len(cur) >= MAX_CHUNK_WORDS and rest >= 2 and w["text"].lower() not in WEAK:
             out.append(cur)
             cur = []
     if cur:
@@ -119,6 +132,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("narration")
     ap.add_argument("--force", action="store_true", help="call the API even if the audio is up to date")
+    ap.add_argument("--timeline", help="where to write the video-time timeline (default: timeline.json next to the narration)")
     a = ap.parse_args()
     nar_path = os.path.abspath(a.narration)
     nar = json.load(open(nar_path))
@@ -131,7 +145,8 @@ def main():
     model = nar.get("model_id", "eleven_multilingual_v2")
     lines = nar["lines"]
     text = " ".join(l["text"].strip() for l in lines)
-    digest = hashlib.sha256(f"{voice}|{model}|{text}".encode()).hexdigest()[:16]
+    vs = f"|{json.dumps(nar['voice_settings'])}" if nar.get("voice_settings") else ""
+    digest = hashlib.sha256(f"{voice}|{model}|{text}{vs}".encode()).hexdigest()[:16]
 
     cached = os.path.exists(mp3) and os.path.exists(raw_path) and json.load(open(raw_path)).get("digest") == digest
     if cached and not a.force:
@@ -139,7 +154,7 @@ def main():
         print(f"voiceover up to date ({digest}), not calling the API")
     else:
         print(f"ElevenLabs TTS: voice {voice}, model {model}, {len(text)} chars")
-        res = tts(text, voice, model)
+        res = tts(text, voice, model, nar.get("voice_settings"))
         if not res.get("audio_base64"):
             sys.exit("ElevenLabs response has no audio_base64")
         with open(mp3, "wb") as f:
@@ -162,7 +177,7 @@ def main():
         ws = words_of(t, times, pos)
         pos += len(t) + 1
         words += ws
-        phrases.append({"id": l["id"], "text": t, "start": ws[0]["start"], "end": ws[-1]["end"], "chunks": chunks(ws)})
+        phrases.append({"id": l["id"], "text": t, "start": ws[0]["start"], "end": ws[-1]["end"], "chunks": chunks(ws, nar.get("max_caption_chars"))})
 
     alignment = {"source": source, "voice_id": voice, "model_id": model, "audio": os.path.relpath(mp3, ROOT),
                  "audio_duration": round(dur, 3), "words": words, "phrases": phrases}
@@ -174,7 +189,7 @@ def main():
           "title": nar.get("title", name.upper()),
           "beats": {p["id"]: round(p["start"] + lead, 3) for p in phrases},
           "phrases": shift(phrases, lead)}
-    json.dump(tl, open(os.path.join(os.path.dirname(nar_path), "timeline.json"), "w"), indent=1)
+    json.dump(tl, open(a.timeline or os.path.join(os.path.dirname(nar_path), "timeline.json"), "w"), indent=1)
 
     print(f"→ {os.path.relpath(mp3, ROOT)}  {dur:.2f} s")
     print(f"→ {os.path.relpath(os.path.join(out_dir, 'alignment.json'), ROOT)}  {len(words)} words, {len(phrases)} phrases ({source})")

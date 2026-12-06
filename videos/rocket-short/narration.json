@@ -1,0 +1,18 @@
+{
+  "title": "A ROCKET DOESN'T PUSH AGAINST AIR",
+  "lead": 0.4,
+  "tail": 2.6,
+  "max_caption_chars": 38,
+  "model_id": "eleven_multilingual_v2",
+  "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "use_speaker_boost": true},
+  "lines": [
+    {"id": "hook", "text": "A rocket doesn't push against the air."},
+    {"id": "question", "text": "So what makes it fly?"},
+    {"id": "feed", "text": "Inside this engine, liquid oxygen and methane race through powerful turbopumps."},
+    {"id": "burn", "text": "They enter the combustion chamber, where they burn and create high-pressure gas."},
+    {"id": "nozzle", "text": "The nozzle accelerates that gas into a high-speed exhaust jet."},
+    {"id": "thrust", "text": "Gas rushes backward. The rocket moves forward."},
+    {"id": "vacuum", "text": "That's how rockets fly—even in the vacuum of space."},
+    {"id": "recap", "text": "Feed. Spin. Burn. Blast."}
+  ]
+}
