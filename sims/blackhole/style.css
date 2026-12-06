@@ -1,0 +1,15 @@
+.bh-ov { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; z-index: 6; color: #f4efe6; font-family: Inter, sans-serif; }
+.bh-lines { position: absolute; left: 0; top: 0; }
+.bh-title { position: absolute; left: 40px; top: 38px; font: 700 22px 'JetBrains Mono', monospace; letter-spacing: 0.16em; color: rgba(244,239,230,0.86); text-shadow: 0 2px 14px rgba(0,0,0,0.6); }
+.bh-cap { position: absolute; left: 40px; right: 40px; bottom: 128px; display: flex; justify-content: center; opacity: 0; }
+.bh-cap span { font: 650 44px/1.25 Inter, sans-serif; letter-spacing: -0.01em; text-align: center; padding: 18px 28px; border-radius: 18px; background: rgba(6,6,10,0.62); border: 1px solid rgba(244,239,230,0.12); max-width: 960px; }
+.bh-cap i { font-style: normal; color: rgba(244,239,230,0.38); }
+.bh-cap i.on { color: #f4efe6; }
+.bh-bar { position: absolute; left: 40px; right: 40px; bottom: 74px; height: 5px; border-radius: 3px; background: rgba(244,239,230,0.18); }
+.bh-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: #f4efe6; }
+.bh-time { position: absolute; left: 40px; bottom: 30px; font: 600 19px 'JetBrains Mono', monospace; color: rgba(244,239,230,0.55); font-variant-numeric: tabular-nums; }
+.bh-lab { position: absolute; display: flex; flex-direction: column; gap: 4px; padding: 10px 15px; border-radius: 10px; background: rgba(6,6,10,0.62); border: 1px solid rgba(244,239,230,0.18); white-space: nowrap; opacity: 0; }
+.bh-lab.l { left: 40px; } .bh-lab.r { right: 40px; align-items: flex-end; }
+.bh-lab b { display: flex; align-items: center; gap: 9px; font: 700 21px 'JetBrains Mono', monospace; letter-spacing: 0.06em; }
+.bh-lab b i { width: 10px; height: 10px; border-radius: 50%; }
+.bh-lab span { font: 500 19px Inter, sans-serif; color: rgba(244,239,230,0.74); }

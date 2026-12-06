@@ -88,4 +88,4 @@ In `out/wave.png` every coral line is a timeline beat. Each transient should sit
 
 ## Optional: generated audio
 
-For voiceover or sounds you can't synthesize, the ElevenLabs MCP (see `.mcp.json.example`) can generate files into `public/`. Place them with `<Audio src={staticFile(...)} />` inside a `<Sequence from={beat * FPS}>`.
+For narration, use `scripts/elevenlabs_tts.py`: it calls ElevenLabs text-to-speech with timestamps and turns the character alignment into word and phrase timings (`alignment.json`, plus a `timeline.json` whose beats are the line starts), so captions and cues follow the real voice. Don't install Whisper or another speech recognizer to get timings. For other sounds you can't synthesize, the ElevenLabs MCP (see `.mcp.json.example`) can generate files into `public/`. Place them with `<Audio src={staticFile(...)} />` inside a `<Sequence from={beat * FPS}>`.
