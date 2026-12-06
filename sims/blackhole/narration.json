@@ -1,0 +1,15 @@
+{
+  "title": "BLACK HOLE",
+  "lead": 0.8,
+  "tail": 2.4,
+  "model_id": "eleven_multilingual_v2",
+  "lines": [
+    {"id": "open", "text": "This is a black hole."},
+    {"id": "edge", "text": "Anything that crosses its edge never comes back."},
+    {"id": "disk", "text": "Gas spirals in, faster and faster, and heats to millions of degrees."},
+    {"id": "lens", "text": "Its gravity bends light, so we see the far side of the disk wrapped over the top."},
+    {"id": "horizon", "text": "The dark centre is the event horizon. Not even light escapes from inside it."},
+    {"id": "time", "text": "Near the edge, time itself runs slow."},
+    {"id": "close", "text": "Millions of suns, folded into a shadow."}
+  ]
+}

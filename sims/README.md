@@ -24,6 +24,7 @@ Open the HTML file in a browser and it plays live and loops (space pauses,
 | [`crawlers`](crawlers/) | One spider agent doubles every 2 beats (1 → 256) across 16 made-up websites; every word a foot lands on lights up; the camera pulls back to the whole wall. [On X](https://x.com/whaleyxbt/status/2106099822088331481) | Real DOM text as terrain: every word is wrapped and measured, feet hit-test it. Procedural legs (2-bone IK, alternating gait). Doublings snap to the music's beat grid. |
 | [`dossier`](dossier/) | The same swarm aimed at one fictional person: each public page leaks one detail, the nearest agent walks to it, a red thread carries it into a dossier. [On X](https://x.com/whaleyxbt/status/2106420024286031963) | "Hunter" agents steered to a target by a set time; screen-space threads from world-space words; facts land on the beat. |
 | [`engine`](engine/) | A methane rocket engine running above a sunset cloud deck: the skirt opens, chapters light the flows, the camera flies through the chamber and throat into the plume, then the engine comes apart and back together. | three.js with sky + environment lighting, clipping-plane cutaway, glowing flow tubes, a plume volume with shock diamonds, a Python sound script on the same `timeline.json`. |
+| [`blackhole`](blackhole/) | A narrated black hole explainer: a ray-traced Schwarzschild black hole whose disk is lensed over the shadow, labels with real numbers, word-by-word captions. | One fragment shader bends every ray (photon orbit equation); voice and caption timing from ElevenLabs TTS timestamps, no speech recognition; a bed that ducks under the voice. |
 
 Everything in the examples is invented: no real people, brands or domains
 (`.example`). Caption figures in `engine` are rounded textbook values.
@@ -46,6 +47,11 @@ node sims/capture.mjs engine --size 1080x1350 --out out/sims/engine.mp4
 # with a music track: beats.py finds tempo, bars and the drop, places the
 # window so the drop lands ~40 % in, and passes the beat map to the sim
 node sims/capture.mjs crawlers --music path/to/track.mp3 --to 20 --out out/sims/crawlers.mp4
+
+# narrated (blackhole): ElevenLabs voice + timing → timeline.json, then bed + voice mix
+ELEVENLABS_API_KEY=... python3 scripts/elevenlabs_tts.py sims/blackhole/narration.json
+python3 sims/blackhole/sound.py
+node sims/capture.mjs blackhole --out out/sims/blackhole/silent.mp4   # then mux mix.wav with ffmpeg
 
 # with a generated sound bed (engine)
 python3 sims/engine/sound.py

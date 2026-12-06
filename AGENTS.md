@@ -34,6 +34,7 @@ When the idea is a simulation (agents, particles, a machine the camera flies thr
 | `npx remotion render <Id> out/<name>-silent.mp4 --scale=0.5` | fast draft render |
 | `npm run sheet -- --video <mp4> --timeline <json>` | contact sheets at every beat → `out/sheets/` |
 | `python3 -m sfx --list` | sound generators and what each is for |
+| `python3 scripts/elevenlabs_tts.py <narration.json>` | voiceover + word/phrase timing from ElevenLabs TTS with timestamps (`ELEVENLABS_API_KEY`, optional `ELEVENLABS_VOICE_ID`); no speech recognition or model downloads |
 | `python3 -m sfx sfx/cues/<name>.py` | render a cue sheet → mastered WAV (−14 LUFS) |
 | `npm run wave -- <wav or mp4> --timeline <json>` | waveform with beat markers + loudness check |
 | `npm run typecheck` | TypeScript check |

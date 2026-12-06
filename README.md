@@ -160,6 +160,7 @@ Pair it with the official [Remotion agent skills](https://www.remotion.dev/docs/
 | | |
 |---|---|
 | [**01 · Spending your effort**](examples/01-effort/) | Claude Code `/effort` explained. 22 s, one prompt + one revision. |
+| [**02 · Black hole**](examples/02-blackhole/) | A narrated, ray-traced black hole: ElevenLabs voice and caption timing, three.js sim. 29 s. |
 | *yours?* | [Add it →](CONTRIBUTING.md) |
 
 ## Requirements
