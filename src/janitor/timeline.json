@@ -1,0 +1,80 @@
+{
+  "fps": 60,
+  "duration": 42,
+  "wipe": 0.42,
+  "hall": {
+    "start": 0,
+    "friendLine": 0.0,
+    "turn": 1.55,
+    "noLine": 1.85,
+    "silenceEnd": 2.45,
+    "walkOff": 2.5,
+    "waveDrop": 2.55,
+    "waveDropEnd": 3.6,
+    "end": 4.3
+  },
+  "kitchen": {
+    "start": 4.72,
+    "coins": [
+      5.35,
+      6.0,
+      6.65
+    ],
+    "rub": 7.15,
+    "peek": 5.0,
+    "kidHand": 8.1,
+    "end": 9.8
+  },
+  "room": {
+    "start": 10.22,
+    "pin": 10.7,
+    "sit": 11.45,
+    "book": 11.9,
+    "end": 12.75
+  },
+  "library": {
+    "start": 13.17,
+    "pages": [
+      13.7,
+      14.5
+    ],
+    "end": 15.3
+  },
+  "hug": {
+    "start": 15.72,
+    "run": 15.8,
+    "lookLine": 16.6,
+    "hug": 17.35,
+    "end": 18.45,
+    "stop": 16.55
+  },
+  "letter": {
+    "start": 18.87,
+    "open": 19.05,
+    "jar": 20.45,
+    "end": 21.35
+  },
+  "draft": {
+    "start": 21.77,
+    "draw": 21.9,
+    "end": 23.7
+  },
+  "site": {
+    "start": 24.12,
+    "rise": 24.2,
+    "end": 26.45
+  },
+  "ceremony": {
+    "start": 26.87,
+    "riser": 28.6,
+    "pull": 29.55,
+    "reveal": 30.0,
+    "kidLine": 31.7,
+    "sonLine": 33.75,
+    "tear": 36.9,
+    "dadWave": 37.9,
+    "sonWave": 38.4,
+    "toJar": 39.6,
+    "end": 42
+  }
+}

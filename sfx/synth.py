@@ -191,3 +191,41 @@ def pad(duration, chords, volume=None, detune=0.6, tremolo=0.23, xfade=0.35):
             left[i] += sl * v
             right[i] += sr * v
     return left, right
+
+
+def piano(freq, dur=2.6, tau=0.9, hammer=0.25):
+    """Soft felt piano note: melody and chords for story pieces. Keep freq in key; tau sets the ring."""
+    n = int(dur * SR)
+    partials = [(1, 1.0), (2, 0.42), (3, 0.18), (4, 0.09), (5, 0.04)]
+    out = []
+    for k in range(n):
+        tt = k / SR
+        att = min(1.0, tt / 0.004)
+        s = 0.0
+        for h, g in partials:
+            f = freq * h * (1 + 0.0004 * h * h)
+            s += g * math.sin(2 * math.pi * f * tt) * math.exp(-tt * h / tau)
+        s += hammer * random.uniform(-1, 1) * math.exp(-tt / 0.002)
+        tail = min(1.0, (dur - tt) / 0.08)
+        out.append(s * att * tail * 0.6)
+    return out
+
+
+def clink(freq=2900, dur=0.45):
+    """Coin dropping into a glass jar: a bright metallic ping with a glassy overtone."""
+    n = int(dur * SR)
+    f2 = freq * 1.53
+    return [
+        (math.sin(2 * math.pi * freq * k / SR) * math.exp(-k / (0.07 * SR))
+         + 0.5 * math.sin(2 * math.pi * f2 * k / SR) * math.exp(-k / (0.04 * SR))
+         + random.uniform(-1, 1) * math.exp(-k / (0.0015 * SR)) * 0.5)
+        for k in range(n)
+    ]
+
+
+def clap():
+    """One hand clap; scatter many with random gain and pan for applause."""
+    n = int(0.06 * SR)
+    fc = random.uniform(1100, 1900)
+    noise = bandnoise(n, lambda k: fc, q=0.6)
+    return [noise[k] * math.exp(-k / (0.009 * SR)) * 2.5 for k in range(n)]
